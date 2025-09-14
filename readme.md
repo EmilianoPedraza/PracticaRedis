@@ -78,21 +78,21 @@ Dentro de él, la clave más usada es socket, donde se definen host, puerto y es
 
 - 4.  ### Estrategia de reconección (_reconnectStrategy_)
 
-            ```js
-            const client = createClient({
-              socket: {
-                host: "redis_practica",
-                port: 6379,
-                reconnectStrategy: (retries) => {
-                  if (retries > 5) {
-                    return new Error("No se pudo reconectar a Redis");
-                  }
-                  return retries * 200; // backoff progresivo
-                },
-              },
-            });
-            await client.connect();
-            ```
+  ```js
+  const client = createClient({
+    socket: {
+      host: "redis_practica",
+      port: 6379,
+      reconnectStrategy: (retries) => {
+        if (retries > 5) {
+          return new Error("No se pudo reconectar a Redis");
+        }
+        return retries * 200; // backoff progresivo
+      },
+    },
+  });
+  await client.connect();
+  ```
 
   - Controla cómo reintentar si Redis se cae. En este caso:
     - Máximo 5 intentos.
@@ -100,28 +100,29 @@ Dentro de él, la clave más usada es socket, donde se definen host, puerto y es
   - Recomendado en producción para evitar bucles infinitos de reconexión.
 
 - 5.  ### Conexión segura con _tls_
-               ```js
-               const client = createClient({
-                 socket: {
-                   host: 'mi-redis-seguro.com',
-                   port: 6380,
-                   tls: {} // activa SSL/TLS
-                 }
-               });
-               await client.connect();
-               ```
-      Redis en la nube(AWS, Azure, Redis Cloud) suele requerir **TSL** (Transport Layer Security), siendo este ultimo un protocolo criptografico que cifra las comunicaciones de red.
-      Por tanto en este ejemplo y con **tsl** podemos habilitar el encriptado
-      del trafico de extremo a extremo, y cifrar la comunicacion de red en la aplicación.
+  ```js
+  const client = createClient({
+    socket: {
+      host: "mi-redis-seguro.com",
+      port: 6380,
+      tls: {}, // activa SSL/TLS
+    },
+  });
+  await client.connect();
+  ```
+  Redis en la nube(AWS, Azure, Redis Cloud) suele requerir **TSL** (Transport Layer Security), siendo este ultimo un protocolo criptografico que cifra las comunicaciones de red.
+  Por tanto en este ejemplo y con **tsl** podemos habilitar el encriptado
+  del trafico de extremo a extremo, y cifrar la comunicacion de red en la aplicación.
 - 6.  ### Conexión vía _path_ (socket UNIX)
-              ```js
-              const client = createClient({
-                socket: {
-                  path: '/tmp/redis.sock'
-                }
-              });
-              await client.connect();
-              ```
+
+  ```js
+  const client = createClient({
+    socket: {
+      path: "/tmp/redis.sock",
+    },
+  });
+  await client.connect();
+  ```
 
   - Redis puede configurarse para escuchar en un socket UNIX.
   - Mejor rendimiento que TCP/IP.
